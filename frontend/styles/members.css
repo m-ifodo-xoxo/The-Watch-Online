@@ -150,12 +150,38 @@ a {
 
 .sidebar-bottom {
   border-top: 1px solid var(--border);
+  padding: 1.4rem 1.4rem 0.8rem;
+}
+
+.admin-dashboard-link {
+  display: block;
+  width: 100%;
+  padding: 1.05rem 1.2rem;
+  border: 1px solid var(--blue-light);
+  border-radius: 4px;
+  color: var(--text-primary);
+  background: transparent;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-align: center;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.admin-dashboard-link:hover {
+  color: #ffffff;
+  background-color: var(--blue);
+  border-color: var(--blue-light);
+  text-decoration: none;
 }
 
 .sidebar-logout {
   display: block;
   width: 100%;
-  padding: 1.6rem 2.6rem;
+  padding: 1.2rem 1.2rem;
   background: none;
   border: none;
   color: var(--text-muted);
@@ -246,18 +272,6 @@ a {
   display: flex;
   align-items: center;
   gap: 1.2rem;
-}
-
-.admin-dashboard-link {
-  display: none;
-  color: var(--text-secondary);
-  font-size: 1.1rem;
-  border-top: 1px solid var(--border);
-  padding: 1.2rem 2.6rem 0.4rem;
-}
-
-.admin-dashboard-link:hover {
-  color: var(--text-primary);
 }
 
 .top-bar-role {
