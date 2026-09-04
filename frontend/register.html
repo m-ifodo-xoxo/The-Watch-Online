@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Request Access - The Watch Online</title>
+    <link rel="stylesheet" href="styles/auth.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main>
+      <form aria-labelledby="form-title" novalidate>
+        <h1 id="form-title">The Watch Online</h1>
+        <p class="muted">Welcome back - sign in to continue</p>
+
+        <div class="user-status" role="group" aria-label="Account options">
+          <button id="create-account-toggle" type="button" aria-pressed="true">
+            Create Account
+          </button>
+          <button id="login-toggle" type="button" aria-pressed="false">
+            Log In
+          </button>
+        </div>
+        <fieldset>
+          <label for="fullname">Full Name</label>
+          <input
+            id="fullname"
+            type="text"
+            name="fullname"
+            required
+            autocomplete="name"
+            aria-required="true"
+            aria-describedby="fullname-error"
+          />
+          <span id="fullname-error" class="error" aria-live="polite"></span>
+
+          <label for="email">Email</label>
+          <input
+            id="email"
+            type="email"
+            name="email"
+            required
+            autocomplete="email"
+            aria-required="true"
+            aria-describedby="email-error"
+          />
+          <span id="email-error" class="error" aria-live="polite"></span>
+
+          <label for="phone">Phone Number</label>
+          <input
+            id="phone"
+            type="tel"
+            name="phone"
+            required
+            autocomplete="tel"
+            aria-required="true"
+            aria-describedby="phone-error"
+          />
+          <span id="phone-error" class="error" aria-live="polite"></span>
+
+          <label for="password">Password</label>
+          <input
+            id="password"
+            type="password"
+            name="password"
+            required
+            autocomplete="new-password"
+            aria-required="true"
+            aria-describedby="password-error"
+          />
+          <span id="password-error" class="error" aria-live="polite"></span>
+
+          <label for="confirm-password">Confirm Password</label>
+          <input
+            id="confirm-password"
+            type="password"
+            name="confirm-password"
+            required
+            autocomplete="new-password"
+            aria-required="true"
+            aria-describedby="confirm-password-error"
+          />
+          <span
+            id="confirm-password-error"
+            class="error"
+            aria-live="polite"
+          ></span>
+        </fieldset>
+
+        <fieldset>
+          <legend>Personal Information</legend>
+
+          <label for="address">Address / Department</label>
+          <input
+            id="address"
+            type="text"
+            name="address"
+            required
+            autocomplete="street-address"
+            aria-required="true"
+            aria-describedby="address-error"
+          />
+          <span id="address-error" class="error" aria-live="polite"></span>
+
+          <fieldset class="radio-group">
+            <legend>Are you a student?</legend>
+            <div class="radio-register">
+              <label class="checkbox">
+                <input type="radio" name="isStudent" value="yes" required />
+                Yes
+              </label>
+
+              <label class="checkbox">
+                <input type="radio" name="isStudent" value="no" />
+                No
+              </label>
+            </div>
+
+            <span id="student-error" class="error" aria-live="polite"></span>
+          </fieldset>
+
+          <fieldset class="radio-group">
+            <legend>Marital Status</legend>
+            <div class="radio-register">
+              <label class="checkbox">
+                <input
+                  type="radio"
+                  name="maritalStatus"
+                  value="single"
+                  required
+                />
+                Single
+              </label>
+
+              <label class="checkbox">
+                <input type="radio" name="maritalStatus" value="married" />
+                Married
+              </label>
+            </div>
+            <span id="marital-error" class="error" aria-live="polite"></span>
+          </fieldset>
+        </fieldset>
+
+        <fieldset>
+          <legend>Faith Information</legend>
+          <fieldset class="radio-group">
+            <legend>Are you born again?</legend>
+
+            <div class="radio-register">
+              <label class="checkbox">
+                <input type="radio" name="bornAgain" value="yes" required />
+                Yes
+              </label>
+
+              <label class="checkbox">
+                <input type="radio" name="bornAgain" value="no" />
+                No
+              </label>
+            </div>
+
+            <span id="born-again-error" class="error" aria-live="polite"></span>
+          </fieldset>
+
+          <fieldset class="radio-group">
+            <legend>Are you filled with the Holy Spirit?</legend>
+            <div class="radio-register">
+              <label class="checkbox">
+                <input type="radio" name="holySpirit" value="yes" required />
+                Yes
+              </label>
+
+              <label class="checkbox">
+                <input type="radio" name="holySpirit" value="no" />
+                No
+              </label>
+            </div>
+            <span
+              id="holy-spirit-error"
+              class="error"
+              aria-live="polite"
+            ></span>
+          </fieldset>
+
+          <fieldset class="radio-group">
+            <legend>Are you a member of Believers Discipleship Centre?</legend>
+            <div class="radio-register">
+              <label class="checkbox">
+                <input type="radio" name="isBDCMember" value="yes" required />
+                Yes
+              </label>
+
+              <label class="checkbox">
+                <input type="radio" name="isBDCMember" value="no" />
+                No
+              </label>
+            </div>
+            <span id="bdc-error" class="error" aria-live="polite"></span>
+          </fieldset>
+        </fieldset>
+
+        <fieldset>
+          <legend>Ministry Information</legend>
+          <label for="branch">Branch</label>
+          <input
+            id="branch"
+            type="text"
+            name="branch"
+            aria-describedby="branch-error"
+          />
+          <span id="branch-error" class="error" aria-live="polite"></span>
+
+          <label for="cell">Cell</label>
+          <input
+            id="cell"
+            type="text"
+            name="cell"
+            aria-describedby="cell-error"
+          />
+          <span id="cell-error" class="error" aria-live="polite"></span>
+
+          <label for="position">Position in the Ministry</label>
+          <input
+            id="position"
+            type="text"
+            name="position"
+            placeholder="e.g. Cell Leader, Usher, Worker"
+            aria-describedby="position-error"
+          />
+          <span id="position-error" class="error" aria-live="polite"></span>
+
+          <fieldset class="radio-group">
+            <legend>Would you like to become a member?</legend>
+            <div class="radio-register">
+              <label class="checkbox">
+                <input type="radio" name="wantsMembership" value="yes" />
+                Yes
+              </label>
+
+              <label class="checkbox">
+                <input type="radio" name="wantsMembership" value="no" />
+                No
+              </label>
+            </div>
+          </fieldset>
+        </fieldset>
+
+        <span id="general-error" class="error" aria-live="polite"></span>
+
+        <button class="btn" type="submit" id="submit">Submit</button>
+
+        <p class="create-acct">
+          Already have an account? <a href="index.html">Sign in</a>
+        </p>
+      </form>
+    </main>
+
+    <p class="privacy">
+      By continuing, you agree to our
+      <a href="/privacy">Privacy Policy</a>
+    </p>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="register.js"></script>
+  </body>
+</html>

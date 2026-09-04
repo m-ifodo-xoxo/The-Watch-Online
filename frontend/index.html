@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Watch Online</title>
+    <link rel="stylesheet" href="styles/auth.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main class="admin-main">
+      <form aria-labelledby="form-title" novalidate>
+        <h1 id="form-title">The Watch Online</h1>
+        <p class="muted">Welcome back - sign in to continue</p>
+
+        <div class="user-status" role="group" aria-label="Account options">
+          <button id="create-account-toggle" type="button" aria-pressed="false">
+            Create Account
+          </button>
+          <button id="login-toggle" type="button" aria-pressed="true">
+            Log In
+          </button>
+        </div>
+
+        <fieldset class="first">
+          <legend class="sr-only">Sign in credentials</legend>
+
+          <label for="email">Email or Username</label>
+
+          <input
+            id="email"
+            type="email"
+            required
+            name="email"
+            autocomplete="email"
+            aria-required="true"
+            aria-describedby="email-error"
+          />
+
+          <span id="email-error" class="error" aria-live="polite"></span>
+
+          <label for="password">Password</label>
+          <input
+            type="password"
+            name="password"
+            id="password"
+            required
+            autocomplete="current-password"
+            aria-required="true"
+            aria-describedby="password-error"
+          />
+          <span id="password-error" class="error" aria-live="polite"></span>
+        </fieldset>
+
+        <div class="forgotten">
+          <label class="checkbox">
+            <input type="checkbox" aria-label="Remember me on this device" />
+            Remember me
+          </label>
+
+          <a href="/forgot-password">Forgot password?</a>
+        </div>
+
+        <button class="btn" type="submit">Sign In</button>
+
+        <div class="ruler" aria-hidden="true">
+          <hr />
+          OR
+          <hr />
+        </div>
+
+        <button
+          class="btn btn-secondary"
+          type="button"
+          aria-label="Sign in with Google"
+        >
+          Sign In with Google
+        </button>
+
+        <p class="create-acct">
+          New to TWO? <a href="register.html">Create an account</a>
+        </p>
+      </form>
+    </main>
+
+    <p class="privacy">
+      By continuing, you agree to our
+      <a href="/privacy">Privacy Policy</a>
+    </p>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,336 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 62.5%;
+}
+
+:root {
+  --primary-blue: #1e3a8a;
+  --secondary-hover-blue: #2563eb;
+  --primary-white: #ffffff;
+  --secondary-light-white: #f9fafb;
+  --secondary-light-gray: rgba(165, 163, 163, 0.116);
+  --primary-black: #111827;
+  --secondary-black: #374151;
+  --secondary-muted: #50525591;
+  --space-extratight: 0.5rem;
+  --space-tight: 0.8rem;
+  --space-normal: 1.6rem;
+  --space-comfort: 2.4rem;
+  --space-section: 3.2rem;
+  --space-wide: 4.8rem;
+  --space-btn: 1.2rem;
+  --text-extrasm: 1.2rem;
+  --text-sm: 1.4rem;
+  --text-md: 1.6rem;
+  --text-lg: 2rem;
+  --text-xl: 2.4rem;
+  --text-xxl: 3.2rem;
+  --box-shadow-normal: 0 0 10px rgba(0, 0, 0, 0.2);
+  --border-radius-normal: 1rem;
+  --border-radius-btn: 0.5rem;
+}
+
+/* BASE */
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  font-family: "DM Sans", sans-serif;
+  font-weight: 400;
+  background-color: var(--secondary-light-white);
+  padding: var(--space-section) var(--space-normal);
+}
+
+h1 {
+  font-size: var(--text-lg);
+  color: var(--primary-black);
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+}
+
+/* ACCESSIBILITY */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--secondary-hover-blue);
+  outline-offset: 2px;
+}
+
+/* CARD */
+
+main {
+  width: 480px;
+  max-width: 95vw;
+  box-shadow: var(--box-shadow-normal);
+  border-radius: var(--border-radius-normal);
+  font-size: var(--text-md);
+  padding: var(--space-section);
+  border: 1px solid rgba(128, 128, 128, 0.301);
+  background-color: var(--primary-white);
+}
+
+/* TYPOGRAPHY */
+
+.muted {
+  color: var(--secondary-muted);
+  font-size: var(--text-sm);
+  margin-top: var(--space-extratight);
+}
+
+/* LINKS */
+
+a {
+  text-decoration: none;
+  color: var(--primary-blue);
+}
+
+a:hover,
+a:focus {
+  color: var(--secondary-hover-blue);
+  text-decoration: underline;
+}
+
+/* FIELDSET */
+
+fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+fieldset + fieldset {
+  margin-top: var(--space-comfort);
+  padding-top: var(--space-comfort);
+  border-top: 1px solid rgba(128, 128, 128, 0.15);
+}
+
+fieldset > legend {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--secondary-black);
+  margin-bottom: var(--space-normal);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* RADIO GROUPS */
+
+.radio-group {
+  margin-top: var(--space-normal);
+  border: none;
+  padding: 0;
+}
+
+.radio-group legend {
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--primary-black);
+  margin-bottom: var(--space-tight);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.radio-options {
+  display: flex;
+  gap: var(--space-comfort);
+  flex-wrap: wrap;
+}
+
+/* LABELS AND INPUTS */
+
+label:not(.checkbox) {
+  display: block;
+  width: 100%;
+  font-size: var(--text-sm);
+  color: var(--primary-black);
+  margin-top: var(--space-normal);
+  margin-bottom: var(--space-extratight);
+}
+
+fieldset > label:first-of-type {
+  margin-top: 0;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):hover,
+input:not([type="checkbox"]):not([type="radio"]):focus {
+  outline: 2px solid var(--secondary-hover-blue);
+}
+
+/* CHECKBOX AND RADIO */
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-tight);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+/* ERROR MESSAGES */
+
+.error {
+  display: block;
+  color: #dc2626;
+  font-size: var(--text-extrasm);
+  min-height: 1.6rem;
+  margin-top: var(--space-extratight);
+}
+
+/* USER STATUS TOGGLE */
+
+.user-status {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: var(--border-radius-normal);
+  background-color: var(--secondary-light-gray);
+  height: 45px;
+  margin-top: var(--space-normal);
+  margin-bottom: var(--space-comfort);
+}
+
+.user-status button {
+  width: 100%;
+  border: none;
+  padding: var(--space-btn);
+  background-color: transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: var(--text-md);
+  font-family: inherit;
+}
+
+.user-status button:hover,
+.user-status button:focus {
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+.user-status button[aria-pressed="true"] {
+  background-color: var(--primary-black);
+  color: var(--primary-white);
+}
+
+/* FORGOTTEN PASSWORD ROW */
+
+.forgotten {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  white-space: nowrap;
+  margin-top: var(--space-normal);
+}
+
+/* OR DIVIDER */
+
+.ruler {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  font-size: var(--text-extrasm);
+  color: var(--secondary-muted);
+  gap: var(--space-tight);
+}
+
+hr {
+  width: 100%;
+  border: none;
+  height: 1px;
+  background-color: var(--secondary-muted);
+}
+
+/* BUTTONS */
+
+button {
+  font-size: var(--text-md);
+  font-family: "DM Sans", sans-serif;
+  cursor: pointer;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  margin-top: var(--space-comfort);
+  padding: var(--space-btn);
+  background-color: var(--primary-blue);
+  color: var(--primary-white);
+  border: none;
+  border-radius: var(--border-radius-btn);
+  text-align: center;
+}
+
+.btn:hover,
+.btn:focus {
+  background-color: var(--secondary-hover-blue);
+}
+
+.btn-secondary {
+  background-color: var(--secondary-black);
+  margin-top: 0;
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus {
+  background-color: var(--primary-black);
+}
+
+/* BOTTOM TEXT */
+
+.create-acct {
+  font-size: var(--text-sm);
+  text-align: center;
+  margin-top: var(--space-normal);
+}
+
+.create-acct a {
+  font-weight: 600;
+}
+
+.privacy {
+  font-size: var(--text-extrasm);
+  margin-top: var(--space-normal);
+  text-align: center;
+  color: var(--secondary-muted);
+}
+
+.privacy a {
+  text-decoration: underline;
+  color: var(--secondary-muted);
+}
+
+.privacy a:hover,
+.privacy a:focus {
+  color: var(--primary-blue);
+}
+
+input:not([type="checkbox"]):not([type="radio"]) {
+  display: block;
+  width: 100%;
+  padding: var(--space-btn);
+  border-radius: var(--border-radius-btn);
+  border: 1px solid transparent;
+  background-color: var(--secondary-light-gray);
+  font-size: var(--text-md);
+  font-family: "DM Sans", sans-serif;
+  outline: 2px solid transparent;
+  transition: outline 0.2s ease;
+  color: var(--primary-black);
+}

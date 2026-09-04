@@ -1,0 +1,260 @@
+body {
+  background: #0c0c0c;
+  color: #f0f0ec;
+}
+
+.admin-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.is-loading {
+  opacity: 0.65;
+  pointer-events: none;
+  cursor: wait;
+}
+
+.is-loading::after {
+  content: "";
+  display: inline-block;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-left: 0.7rem;
+  vertical-align: -0.15rem;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: admin-spinner 0.7s linear infinite;
+}
+
+@keyframes admin-spinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.btn-member-view {
+  display: inline-flex;
+  align-items: center;
+  border-color: rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.btn-member-view:hover {
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.admin-main {
+  width: min(1240px, calc(100% - 4.8rem));
+  max-width: none;
+  padding: 4.8rem 0 8rem;
+}
+
+.admin-header {
+  padding: 0 0 2.8rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.admin-header h1 {
+  color: #f0f0ec;
+  font:
+    700 3.6rem/1.1 "Playfair Display",
+    serif;
+}
+
+.admin-header .muted,
+.admin-section > .muted,
+#member-count {
+  color: #777770;
+}
+
+.admin-section {
+  margin-top: 4.8rem;
+  padding-top: 0;
+}
+
+.admin-section h2 {
+  color: #f0f0ec;
+  font:
+    700 2.2rem/1.2 "Playfair Display",
+    serif;
+  margin-bottom: 1.2rem;
+}
+
+.admin-section > .muted {
+  margin-bottom: 1.8rem;
+  font-size: 1.3rem;
+}
+
+#members-container,
+#sermons-container,
+#featured-container,
+#testimonies-admin-container,
+#suggestions-admin-container,
+#faq-admin-container {
+  overflow-x: auto;
+  background: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.055);
+  border-radius: 6px;
+}
+
+.members-table {
+  min-width: 820px;
+}
+
+.members-table th,
+.members-table td {
+  border-bottom-color: rgba(255, 255, 255, 0.07);
+  color: #a8a8a0;
+}
+
+.members-table th {
+  background: #1c1c1c;
+  color: #f0f0ec;
+  font-size: 1.1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.members-table tr:hover {
+  background: rgba(35, 82, 160, 0.12);
+}
+
+.sermon-form {
+  background: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.055);
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+.prayer-admin-form {
+  display: grid;
+  gap: 1rem;
+  padding: 2rem;
+  background: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.055);
+  border-radius: 6px;
+  margin-bottom: 1.6rem;
+}
+
+.prayer-admin-form textarea,
+.prayer-admin-form input {
+  width: 100%;
+  padding: 1.1rem;
+  background: #1c1c1c;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+  color: #f0f0ec;
+  font:
+    1.4rem "DM Sans",
+    sans-serif;
+}
+
+.prayer-admin-form textarea:focus,
+.prayer-admin-form input:focus {
+  outline: 2px solid #3b72d4;
+}
+
+.admin-prayer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem;
+  padding: 1.5rem 2rem;
+  background: #141414;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  color: #a8a8a0;
+  font-size: 1.3rem;
+  line-height: 1.6;
+}
+
+.admin-prayer-row:last-child {
+  border-bottom: 0;
+}
+
+.sermon-form label {
+  color: #a8a8a0;
+}
+
+.sermon-form input[type="text"],
+.sermon-form textarea,
+.sermon-form input[type="url"] {
+  background: #1c1c1c;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #f0f0ec;
+}
+
+.tab-btn {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #a8a8a0;
+}
+
+.tab-btn:hover:not(.active) {
+  color: #fff;
+  border-color: #3b72d4;
+}
+
+.upload-zone {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.state-message {
+  color: #777770;
+}
+
+.modal-card {
+  background: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.modal-header h2,
+.modal-content-body,
+.modal-card label {
+  color: #f0f0ec;
+}
+
+.modal-meta,
+.modal-actions {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.modal-status,
+.modal-card .testimony-card-name {
+  color: #a8a8a0;
+}
+
+.modal-card textarea {
+  background: #1c1c1c !important;
+  color: #f0f0ec;
+}
+
+@media (max-width: 600px) {
+  .top-nav {
+    padding: 1.4rem 1.8rem;
+  }
+
+  .nav-logo {
+    font-size: 1.6rem;
+  }
+
+  .admin-nav-actions {
+    gap: 0.5rem;
+  }
+
+  .btn-nav {
+    padding: 0.7rem 0.8rem;
+    font-size: 1.1rem;
+  }
+
+  .admin-main {
+    width: min(100% - 3.6rem, 1240px);
+    padding-top: 3.6rem;
+  }
+
+  .admin-header h1 {
+    font-size: 2.9rem;
+  }
+}
