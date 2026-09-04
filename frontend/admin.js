@@ -659,6 +659,8 @@ async function loadSermons() {
     }
   } catch (error) {
     console.log("Load sermons error:", error);
+    document.querySelector("#sermons-container").innerHTML =
+      `<p class="state-message">Could not load sermons</p>`;
   }
 }
 
@@ -750,7 +752,6 @@ function attachSermonButtonEvents() {
   document.querySelectorAll("[data-delete-sermon]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       deleteSermon(btn.dataset.deleteSermon, btn);
-      setButtonLoading(btn, true, "Marking as read...");
     });
   });
 
@@ -760,7 +761,6 @@ function attachSermonButtonEvents() {
     });
   });
 }
-setButtonLoading(btn, false);
 
 async function toggleFeaturedSermon(sermonId, button) {
   try {
@@ -771,7 +771,6 @@ async function toggleFeaturedSermon(sermonId, button) {
       .eq("id", sermonId)
       .single();
     if (current.error) throw current.error;
-    setButtonLoading(btn, true, "Deleting...");
     if (!current.data.is_featured) {
       const count = await supabaseClient
         .from("sermons")
@@ -781,7 +780,6 @@ async function toggleFeaturedSermon(sermonId, button) {
         alert("Maximum 5 featured sermons allowed. Remove one first.");
         return;
       }
-      setButtonLoading(btn, false);
     }
     const { error } = await supabaseClient
       .from("sermons")
@@ -861,6 +859,8 @@ async function loadPendingTestimonies() {
     }
   } catch (error) {
     console.log("Load testimonies error:", error);
+    testimoniesAdminContainer.innerHTML =
+      `<p class="state-message">Could not load testimonies</p>`;
   }
 }
 
@@ -1054,6 +1054,8 @@ async function loadSuggestions() {
     }
   } catch (error) {
     console.log("Load suggestions error:", error);
+    document.querySelector("#suggestions-admin-container").innerHTML =
+      `<p class="state-message">Could not load suggestions</p>`;
   }
 }
 
@@ -1171,6 +1173,8 @@ async function loadAdminFAQs() {
     }
   } catch (error) {
     console.log("Load FAQs error:", error);
+    document.querySelector("#faq-admin-container").innerHTML =
+      `<p class="state-message">Could not load questions</p>`;
   }
 }
 
@@ -1346,6 +1350,8 @@ async function loadFeaturedManagement() {
     }
   } catch (error) {
     console.log("Load featured error:", error);
+    document.querySelector("#featured-container").innerHTML =
+      `<p class="state-message">Could not load featured sermons</p>`;
   }
 }
 
