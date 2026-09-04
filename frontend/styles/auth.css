@@ -176,6 +176,46 @@ input:not([type="checkbox"]):not([type="radio"]):focus {
   outline: 2px solid var(--secondary-hover-blue);
 }
 
+.password-input-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.password-input-wrap input {
+  padding-right: 4.4rem;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.8rem;
+  width: 3rem;
+  height: 3rem;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--secondary-muted);
+  cursor: pointer;
+}
+
+.password-toggle:hover {
+  color: var(--primary-black);
+}
+
+.password-toggle .eye-open {
+  display: none;
+}
+
+.password-toggle.is-visible .eye-closed {
+  display: none;
+}
+
+.password-toggle.is-visible .eye-open {
+  display: block;
+}
+
 /* CHECKBOX AND RADIO */
 
 .checkbox {
@@ -227,6 +267,16 @@ input:not([type="checkbox"]):not([type="radio"]):focus {
 .user-status button[aria-pressed="true"] {
   background-color: var(--primary-black);
   color: var(--primary-white);
+}
+
+.auth-login .user-status {
+  gap: 0.8rem;
+  background-color: transparent;
+}
+
+.auth-login .user-status button {
+  border: 1px solid rgba(128, 128, 128, 0.28);
+  border-radius: var(--border-radius-btn);
 }
 
 /* FORGOTTEN PASSWORD ROW */

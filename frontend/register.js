@@ -2,6 +2,21 @@ const form = document.querySelector("form");
 const createAccountToggle = document.querySelector("#create-account-toggle");
 const loginToggle = document.querySelector("#login-toggle");
 
+document.querySelectorAll(".password-toggle").forEach(function (button) {
+  button.addEventListener("click", function () {
+    const password = document.querySelector(
+      "#" + button.dataset.passwordTarget,
+    );
+    const isVisible = password.type === "text";
+    password.type = isVisible ? "password" : "text";
+    button.classList.toggle("is-visible", !isVisible);
+    button.setAttribute(
+      "aria-label",
+      isVisible ? "Show password" : "Hide password",
+    );
+  });
+});
+
 createAccountToggle.addEventListener("click", function () {
   createAccountToggle.setAttribute("aria-pressed", "true");
   loginToggle.setAttribute("aria-pressed", "false");
