@@ -154,7 +154,7 @@ a {
 }
 
 .admin-dashboard-link {
-  display: block;
+  display: none;
   width: 100%;
   padding: 1.05rem 1.2rem;
   border: 1px solid var(--blue-light);

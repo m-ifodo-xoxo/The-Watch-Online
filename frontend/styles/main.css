@@ -541,6 +541,10 @@ input:focus-visible {
 
 /* ADMIN */
 
+.admin-dashboard-link {
+  display: none;
+}
+
 .admin-main {
   width: 95%;
   max-width: 1200px;

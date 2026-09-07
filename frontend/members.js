@@ -60,10 +60,11 @@ async function loadFeaturedSermons() {
   try {
     const { data, error } = await supabaseClient
       .from("sermons")
-      .select("*")
+      .select("id, title, preacher, type, thumbnail")
       .eq("is_featured", true)
       .eq("is_published", true)
-      .order("created_at", { ascending: false });
+      .order("created_at", { ascending: false })
+      .limit(5);
     if (!error && data.length > 0) {
       buildHeroSlides(await prepareSermons(data));
     } else {
@@ -168,11 +169,12 @@ async function loadLatestSermons() {
   try {
     const { data, error } = await supabaseClient
       .from("sermons")
-      .select("*")
+      .select("id, title, preacher, type, thumbnail")
       .eq("is_published", true)
-      .order("created_at", { ascending: false });
+      .order("created_at", { ascending: false })
+      .limit(8);
     if (!error) {
-      displayLatestSermons((await prepareSermons(data)).slice(0, 8));
+      displayLatestSermons(await prepareSermons(data));
     } else {
       latestSermons.innerHTML = `<p class="state-message">Could not load sermons</p>`;
     }
@@ -210,16 +212,15 @@ async function loadLatestTestimonies() {
   try {
     const { data, error } = await supabaseClient
       .from("testimonies")
-      .select("*")
+      .select("category, title, submitted_name, content")
       .eq("status", "approved")
-      .order("created_at", { ascending: false });
+      .order("created_at", { ascending: false })
+      .limit(6);
     if (!error) {
       displayLatestTestimonies(
-        data
-          .map(function (testimony) {
-            return { ...testimony, submittedName: testimony.submitted_name };
-          })
-          .slice(0, 6),
+        data.map(function (testimony) {
+          return { ...testimony, submittedName: testimony.submitted_name };
+        }),
       );
     } else {
       latestTestimonies.innerHTML = `<p class="state-message">No testimonies yet</p>`;
