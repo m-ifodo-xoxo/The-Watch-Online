@@ -111,13 +111,11 @@ adminPrayerForm.addEventListener("submit", async function (event) {
   const button = adminPrayerForm.querySelector("button[type=submit]");
   setButtonLoading(button, true, "Adding...");
   try {
-    const result = await supabaseClient
-      .from("prayers")
-      .insert({
-        content: content,
-        submitted_name: name,
-        submitted_by: user.id,
-      });
+    const result = await supabaseClient.from("prayers").insert({
+      content: content,
+      submitted_name: name,
+      submitted_by: user.id,
+    });
     if (result.error) {
       adminPrayerMessage.textContent = result.error.message;
       return;
@@ -859,8 +857,7 @@ async function loadPendingTestimonies() {
     }
   } catch (error) {
     console.log("Load testimonies error:", error);
-    testimoniesAdminContainer.innerHTML =
-      `<p class="state-message">Could not load testimonies</p>`;
+    testimoniesAdminContainer.innerHTML = `<p class="state-message">Could not load testimonies</p>`;
   }
 }
 
@@ -1114,6 +1111,7 @@ function attachSuggestionEvents() {
     btn.addEventListener("click", async function () {
       const id = btn.dataset.markRead;
 
+      setButtonLoading(btn, true, "Marking as read...");
       try {
         const { error } = await supabaseClient
           .from("suggestions")
@@ -1122,8 +1120,9 @@ function attachSuggestionEvents() {
         if (!error) loadSuggestions();
       } catch (error) {
         console.log("Mark read error:", error);
+      } finally {
+        setButtonLoading(btn, false);
       }
-      setButtonLoading(btn, true, "Deleting...");
     });
   });
 
@@ -1133,7 +1132,7 @@ function attachSuggestionEvents() {
       const confirmed = confirm("Delete this suggestion?");
       if (!confirmed) return;
 
-      setButtonLoading(btn, false);
+      setButtonLoading(btn, true, "Deleting...");
       try {
         const { error } = await supabaseClient
           .from("suggestions")
@@ -1142,6 +1141,8 @@ function attachSuggestionEvents() {
         if (!error) loadSuggestions();
       } catch (error) {
         console.log("Delete suggestion error:", error);
+      } finally {
+        setButtonLoading(btn, false);
       }
     });
   });

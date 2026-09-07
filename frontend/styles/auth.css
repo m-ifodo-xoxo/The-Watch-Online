@@ -269,16 +269,6 @@ input:not([type="checkbox"]):not([type="radio"]):focus {
   color: var(--primary-white);
 }
 
-.auth-login .user-status {
-  gap: 0.8rem;
-  background-color: transparent;
-}
-
-.auth-login .user-status button {
-  border: 1px solid rgba(128, 128, 128, 0.28);
-  border-radius: var(--border-radius-btn);
-}
-
 /* FORGOTTEN PASSWORD ROW */
 
 .forgotten {
@@ -298,6 +288,7 @@ input:not([type="checkbox"]):not([type="radio"]):focus {
   font-size: var(--text-extrasm);
   color: var(--secondary-muted);
   gap: var(--space-tight);
+  margin: var(--space-normal) 0;
 }
 
 hr {
