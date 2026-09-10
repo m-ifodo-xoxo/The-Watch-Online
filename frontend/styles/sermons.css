@@ -444,7 +444,7 @@ body.light .icon-moon {
 
 .sermon-card-type {
   display: inline-block;
-  font-size: 0.9rem;
+  font-size: 1.1rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.16em;
@@ -452,7 +452,7 @@ body.light .icon-moon {
   background: transparent;
   border: 1px solid var(--blue-light);
   border-radius: 3px;
-  padding: 0.35rem 0.65rem;
+  padding: 0.45rem 0.8rem;
   margin-bottom: 0.7rem;
 }
 
@@ -560,14 +560,14 @@ body.light .icon-moon {
 }
 
 .reader-tag {
-  font-size: 0.95rem;
+  font-size: 1.2rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.22em;
   color: var(--blue-light);
   border: 1px solid var(--blue-light);
   border-radius: 3px;
-  padding: 0.45rem 0.7rem;
+  padding: 0.6rem 1rem;
   margin-bottom: 1.8rem;
   display: inline-block;
 }

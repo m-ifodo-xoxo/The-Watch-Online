@@ -13,6 +13,7 @@ const heroSlides = document.querySelector("#hero-slides");
 const heroDots = document.querySelector("#hero-dots");
 const latestSermons = document.querySelector("#latest-sermons");
 const latestTestimonies = document.querySelector("#latest-testimonies");
+const latestPrayers = document.querySelector("#latest-prayers");
 const hamburger = document.querySelector("#hamburger");
 const sidebar = document.querySelector("#sidebar");
 const sidebarOverlay = document.querySelector("#sidebar-overlay");
@@ -271,6 +272,41 @@ function displayLatestTestimonies(testimonies) {
     .join("");
 }
 
+async function loadLatestPrayers() {
+  try {
+    const { data, error } = await supabaseClient
+      .from("prayers")
+      .select("content, submitted_name")
+      .order("created_at", { ascending: false })
+      .limit(6);
+    if (!error) {
+      displayLatestPrayers(data);
+    } else {
+      latestPrayers.innerHTML = `<p class="state-message">No prayer points yet</p>`;
+    }
+  } catch {
+    latestPrayers.innerHTML = `<p class="state-message">No prayer points yet</p>`;
+  }
+}
+
+function displayLatestPrayers(prayers) {
+  if (!prayers.length) {
+    latestPrayers.innerHTML = `<p class="state-message">No prayer points yet</p>`;
+    return;
+  }
+
+  latestPrayers.innerHTML = prayers
+    .map(function (prayer) {
+      return `
+        <div class="prayer-card">
+          <p class="prayer-card-content">${prayer.content}</p>
+          <p class="prayer-card-name">${prayer.submitted_name || "Anonymous"}</p>
+        </div>
+      `;
+    })
+    .join("");
+}
+
 logoutBtn.addEventListener("click", async function () {
   await supabaseClient.auth.signOut();
   localStorage.removeItem("token");
@@ -282,3 +318,4 @@ logoutBtn.addEventListener("click", async function () {
 loadFeaturedSermons();
 loadLatestSermons();
 loadLatestTestimonies();
+loadLatestPrayers();

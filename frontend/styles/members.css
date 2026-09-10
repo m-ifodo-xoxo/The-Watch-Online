@@ -346,7 +346,7 @@ body.light .icon-moon {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: center center;
 }
 
 .hero-slide-overlay {
@@ -675,6 +675,40 @@ body.light .icon-moon {
   opacity: 0.75;
 }
 
+/* prayer cards */
+
+.prayers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+}
+
+.prayer-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  padding: 2.8rem 2.6rem;
+  border-radius: 6px;
+  border-left: 3px solid var(--blue-light);
+}
+
+.prayer-card-content {
+  font-size: 1.4rem;
+  color: var(--text-secondary);
+  line-height: 1.75;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 1.4rem;
+}
+
+.prayer-card-name {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
 /* state */
 
 .state-message {
@@ -714,7 +748,8 @@ body.light .icon-moon {
   .content-section {
     padding: 4.4rem 3.6rem;
   }
-  .testimonies-grid {
+  .testimonies-grid,
+  .prayers-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
@@ -775,7 +810,8 @@ body.light .icon-moon {
     gap: 1rem;
   }
 
-  .testimonies-grid {
+  .testimonies-grid,
+  .prayers-grid {
     grid-template-columns: 1fr;
   }
 
