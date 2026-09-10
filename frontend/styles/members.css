@@ -679,7 +679,7 @@ body.light .icon-moon {
 
 .prayers-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(1fr);
   gap: 1.4rem;
 }
 
@@ -688,7 +688,6 @@ body.light .icon-moon {
   border: 1px solid var(--card-border);
   padding: 2.8rem 2.6rem;
   border-radius: 6px;
-  border-left: 3px solid var(--blue-light);
 }
 
 .prayer-card-content {
