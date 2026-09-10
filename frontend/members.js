@@ -197,7 +197,7 @@ function displayLatestSermons(sermons) {
         : `<div class="sermon-thumbnail" style="display:flex;align-items:center;justify-content:center;padding:2rem;text-align:center;font-size:1.2rem;color:#333;font-weight:600;letter-spacing:0.03em;">${sermon.title}</div>`;
 
       return `
-        <div class="sermon-card" title="${sermon.title}${sermon.preacher ? " — " + sermon.preacher : ""}" onclick="window.location.href='sermons.html?id=${sermon._id}'">
+        <div class="sermon-card" onclick="window.location.href='sermons.html?id=${sermon._id}'">
           <div class="sermon-thumbnail-wrap">${thumb}</div>
         </div>
       `;
