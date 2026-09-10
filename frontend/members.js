@@ -98,9 +98,6 @@ function buildHeroSlides(sermons) {
       slide.innerHTML = `
         <img src="${sermon.thumbnail}" alt="${sermon.title}" />
         <div class="hero-slide-overlay">
-          
-          <h2 class="hero-slide-title">${sermon.title}</h2>
-          <p class="hero-slide-preacher">By ${sermon.preacher}</p>
           <button class="hero-slide-btn" data-id="${sermon._id}">${label}</button>
         </div>
       `;
