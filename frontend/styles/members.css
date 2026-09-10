@@ -5,7 +5,7 @@
 }
 
 html {
-  font-size: 62.5%;
+  font-size: 68%;
 }
 
 :root {
@@ -157,24 +157,18 @@ a {
   display: none;
   width: 100%;
   padding: 1.05rem 1.2rem;
-  border: 1px solid var(--blue-light);
-  border-radius: 4px;
-  color: var(--text-primary);
+  border: none;
+  color: var(--blue-light);
   background: transparent;
   font-size: 1.25rem;
   font-weight: 600;
   letter-spacing: 0.01em;
   text-align: center;
-  transition:
-    background-color 0.18s ease,
-    color 0.18s ease,
-    border-color 0.18s ease;
+  transition: color 0.18s ease;
 }
 
 .admin-dashboard-link:hover {
-  color: #ffffff;
-  background-color: var(--blue);
-  border-color: var(--blue-light);
+  color: var(--text-primary);
   text-decoration: none;
 }
 
@@ -346,11 +340,12 @@ body.light .icon-moon {
 .hero-slide img {
   position: absolute;
   top: 0;
-  left: 0;
-  width: 100%;
+  left: -2px;
+  width: calc(100% + 4px);
   height: calc(100% + 40px);
   object-fit: cover;
   object-position: center center;
+  border: none;
 }
 
 .hero-slide-overlay {
@@ -550,7 +545,7 @@ body.light .icon-moon {
 .sermon-card {
   cursor: pointer;
   border-radius: 8px;
-  background-color: var(--card-bg);
+  background-color: transparent;
   border: 1px solid transparent;
   padding: 1.2rem;
   transition:
