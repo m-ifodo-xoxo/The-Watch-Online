@@ -408,7 +408,7 @@ body.light .icon-moon {
 .sermon-thumbnail-wrap {
   overflow: hidden;
   position: relative;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 1 / 1;
 }
 
 .sermon-thumbnail-wrap::after {
@@ -442,22 +442,8 @@ body.light .icon-moon {
   padding: 1.4rem 1.4rem 1.8rem;
 }
 
-.sermon-card-type {
-  display: inline-block;
-  font-size: 1.1rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  color: var(--blue-light);
-  background: transparent;
-  border: 1px solid var(--blue-light);
-  border-radius: 3px;
-  padding: 0.45rem 0.8rem;
-  margin-bottom: 0.7rem;
-}
-
 .sermon-card-title {
-  font-size: 1.35rem;
+  font-size: 1.55rem;
   font-weight: 600;
   color: var(--text-primary);
   line-height: 1.45;
@@ -470,7 +456,7 @@ body.light .icon-moon {
 }
 
 .sermon-card-preacher {
-  font-size: 1.15rem;
+  font-size: 1.3rem;
   color: var(--text-muted);
   margin-bottom: 1.4rem;
 }
@@ -565,7 +551,8 @@ body.light .icon-moon {
   text-transform: uppercase;
   letter-spacing: 0.22em;
   color: var(--blue-light);
-  border: 1px solid var(--blue-light);
+  background: rgba(59, 114, 212, 0.14);
+  border: none;
   border-radius: 3px;
   padding: 0.6rem 1rem;
   margin-bottom: 1.8rem;

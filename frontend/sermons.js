@@ -125,7 +125,6 @@ function displaySermons(sermons) {
             <div class="sermon-card" data-id="${sermon._id}">
               <div class="sermon-thumbnail-wrap">${thumbInner}</div>
               <div class="sermon-card-body">
-                <span class="sermon-card-type">${sermon.type}</span>
                 <h3 class="sermon-card-title">${sermon.title}</h3>
                 <p class="sermon-card-preacher">${sermon.preacher}</p>
                 <button class="sermon-card-btn" data-id="${sermon._id}">${label}</button>
